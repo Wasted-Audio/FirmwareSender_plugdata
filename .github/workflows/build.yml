@@ -40,6 +40,9 @@ jobs:
       image: ubuntu:20.04
     steps:
       - name: Install dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+          TZ: Etc/UTC
         run: apt update && apt-get install -y libasound2-dev libjack-jackd2-dev libcurl4-openssl-dev
       - uses: actions/checkout@v7
       - name: Download JUCE
