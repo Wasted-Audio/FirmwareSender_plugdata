@@ -40,7 +40,7 @@ jobs:
       image: ubuntu:20.04
     steps:
       - name: Install dependencies
-        run: sudo apt update && sudo apt-get install -y libasound2-dev libjack-jackd2-dev libcurl4-openssl-dev
+        run: apt update && apt-get install -y libasound2-dev libjack-jackd2-dev libcurl4-openssl-dev
       - uses: actions/checkout@v7
       - name: Download JUCE
         run: curl -L https://github.com/juce-framework/JUCE/releases/download/${{ env.JUCE_VERSION }}/juce-${{ env.JUCE_VERSION }}-linux.zip -o juce-${{ env.JUCE_VERSION }}-linux.zip
@@ -68,7 +68,7 @@ jobs:
       - name: Download JUCE
         run: curl -L https://github.com/juce-framework/JUCE/releases/download/${{ env.JUCE_VERSION }}/juce-${{ env.JUCE_VERSION }}-windows.zip -o juce-${{ env.JUCE_VERSION }}-windows.zip
       - name: Extract JUCE
-        run: unzip -q juce-${{ env.JUCE_VERSION }}-windows.zip
+        run: 7z x juce-${{ env.JUCE_VERSION }}-windows.zip -y
       - name: Generate Builds (resave)
         run: JUCE/Projucer.exe --resave FirmwareSender.jucer
       - name: Add msbuild to PATH
