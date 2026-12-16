@@ -43,7 +43,7 @@ jobs:
         env:
           DEBIAN_FRONTEND: noninteractive
           TZ: Etc/UTC
-        run: apt update && apt-get install -y libasound2-dev libjack-jackd2-dev libcurl4-openssl-dev curl
+        run: apt update && apt-get install -y libasound2-dev libjack-jackd2-dev libcurl4-openssl-dev curl unzip
       - uses: actions/checkout@v7
       - name: Download JUCE
         run: curl -L https://github.com/juce-framework/JUCE/releases/download/${{ env.JUCE_VERSION }}/juce-${{ env.JUCE_VERSION }}-linux.zip -o juce-${{ env.JUCE_VERSION }}-linux.zip
